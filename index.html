@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil Único</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121214;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1a1a1e;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 350px;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #29292e;
+            margin: 0 auto 15px;
+            border: 4px solid #00ff88;
+            object-fit: cover;
+        }
+        h2 { margin: 10px 0 5px; color: #00ff88; }
+        p { color: #a8a8b3; margin: 5px 0 200px; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #29292e;
+            background: #202024;
+            color: white;
+            box-sizing: border-box;
+        }
+        .badge {
+            background: #00ff88;
+            color: #121214;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="previewCard">
+            <div class="avatar" id="cardAvatar"></div>
+            <h2 id="cardName">Tu Nombre</h2>
+            <span class="badge" id="cardTag">PRO GAMER</span>
+        </div>
+
+        <hr style="border: 1px solid #29292e; margin: 20px 0;">
+
+        <input type="text" id="inputName" placeholder="Escribe tu nombre" oninput="updateCard()">
+        
+        <select id="inputTag" onchange= "updateCard()">
+            <option value="PRO GAMER">PRO GAMER</option>
+            <option value="TECH SPECIALIST">TECH SPECIALIST</option>
+            <option value="WEB DEVELOPER">WEB DEVELOPER</option>
+        </select>
+
+        <select id="inputColor" onchange="updateCard()">
+            <option value="#00ff88">Verde Neón</option>
+            <option value="#ff007f">Rosa Neón</option>
+            <option value="#00d4ff">Azul Cyan</option>
+            <option value="#ffb700">Oro</option>
+        </select>
+    </div>
+
+    <script>
+        function updateCard() {
+            const name = document.getElementById('inputName').value;
+            const tag = document.getElementById('inputTag').value;
+            const color = document.getElementById('inputColor').value;
+
+            if(name) document.getElementById('cardName').innerText = name;
+            document.getElementById('cardTag').innerText = tag;
+            
+            // Cambiar colores temáticos en vivo
+            document.getElementById('cardName').style.color = color;
+            document.getElementById('cardAvatar').style.borderColor = color;
+            document.getElementById('cardTag').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>
